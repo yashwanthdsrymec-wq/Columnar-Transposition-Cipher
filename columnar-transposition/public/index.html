@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Columnar Transposition Cipher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Columnar Transposition Cipher</h1>
+    <p>Encrypt, decrypt, and share the key between sender and receiver.</p>
+  </header>
+
+  <main>
+    <!-- 1. Cipher tool -->
+    <section class="card">
+      <h2>1. Encrypt / Decrypt</h2>
+      <label>Text
+        <textarea id="text" rows="3" placeholder="Type plaintext or paste ciphertext"></textarea>
+      </label>
+      <div class="row">
+        <label class="grow">Key (letters only)
+          <input id="key" type="text" placeholder="e.g. ZEBRAS" autocomplete="off" />
+        </label>
+        <button id="randKey" type="button" class="ghost">Random key</button>
+      </div>
+      <label class="check"><input id="pad" type="checkbox" checked /> Pad last row with X</label>
+      <div class="row">
+        <button id="enc" type="button">Encrypt</button>
+        <button id="dec" type="button" class="secondary">Decrypt</button>
+        <button id="swap" type="button" class="ghost">Use result as input</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <label>Result
+        <textarea id="result" rows="3" readonly></textarea>
+      </label>
+      <div id="gridWrap"></div>
+    </section>
+
+    <!-- 2. Sender / Receiver -->
+    <section class="card">
+      <h2>2. Sender &harr; Receiver</h2>
+      <p class="hint">Both people open this page, enter the same room code, and join. Either side can send the key or a message to the other.</p>
+      <div class="row">
+        <label class="grow">Your name
+          <input id="name" type="text" placeholder="Alice" />
+        </label>
+        <label class="grow">Room code
+          <input id="room" type="text" placeholder="class-demo" />
+        </label>
+        <button id="join" type="button">Join</button>
+      </div>
+      <p id="status" class="status">Not connected.</p>
+
+      <h3>Share the key</h3>
+      <div class="row wrap">
+        <button id="dh" type="button" disabled>Secure key exchange (Diffie-Hellman)</button>
+        <button id="sendKey" type="button" class="secondary" disabled>Send my key as plain text</button>
+      </div>
+      <p class="hint">Diffie-Hellman: both sides swap public values and each computes the <em>same</em> key. The key itself never travels over the network. Plain-text sending is simpler but anyone watching the server can read it.</p>
+
+      <h3>Send a message</h3>
+      <div class="row">
+        <input id="chatText" class="grow" type="text" placeholder="Message to send (encrypted with current key)" />
+        <button id="send" type="button" disabled>Send</button>
+      </div>
+
+      <h3>Messages</h3>
+      <ul id="log" class="log"></ul>
+    </section>
+  </main>
+
+  <script src="cipher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
